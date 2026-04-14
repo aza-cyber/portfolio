@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+*.log
+
+# Production build
+dist
+build
+
+# Vite
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/settings.json
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+

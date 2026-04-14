@@ -1,0 +1,1 @@
+# Implement Services Section\n\n## Steps:\n1. [x] Create TODO-SERVICES.md\n2. [x] Edit ServicesSection.jsx with full section and 6 services\n3. [x] Update ServiceCard.jsx with title/description props and styling\n4. [x] Verify rendering\n5. [x] Complete

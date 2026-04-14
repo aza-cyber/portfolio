@@ -1,0 +1,1 @@
+# Fix Vite Import Error in Navbar.jsx&#10;&#10;## Steps:&#10;1. [x] Create TODO.md with plan breakdown&#10;2. [x] Edit src/components/layout/Navbar.jsx: Fix import path and remove unused prop&#10;3. [ ] Verify Vite dev server runs without errors&#10;4. [ ] Mark complete and attempt_completion&#10;
