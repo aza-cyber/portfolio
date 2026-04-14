@@ -1,20 +1,6 @@
-import React from 'react';
+import React from 'react';\nimport { portfolioData } from '../../data/portfolioData.js';\nimport ToolCard from './ToolCard';
 
-const ToolsSection = () => {
-  const tools = [
-    'VS Code',
-    'Git & GitHub',
-    'Postman',
-    'Docker',
-    'Figma',
-    'Linux & Windows',
-    'Android Studio',
-    'MySQL Workbench / phpMyAdmin',
-    'XAMPP',
-    'Vercel / Netlify'
-  ];
-
-  return (
+const ToolsSection = () => {\n  const { tools } = portfolioData;\n\n  return (
     <section id="tools" className="py-20 bg-slate-900/50">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
@@ -24,13 +10,7 @@ const ToolsSection = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full mx-auto" />
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4 text-center">
-          {tools.map((tool, index) => (
-            <div key={index} className="p-6 bg-slate-800/50 rounded-2xl border border-white/20 hover:border-emerald-400 hover:shadow-xl transition-all group cursor-default">
-              <div className="text-xl mb-1 font-semibold text-white group-hover:text-emerald-400 transition-colors">{tool}</div>
-            </div>
-          ))}
-        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-8">\n          {tools.map((tool, index) => (\n            <ToolCard key={index} tool={tool} />\n          ))}\n        </div>
       </div>
     </section>
   );

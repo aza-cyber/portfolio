@@ -1,44 +1,6 @@
-import React from 'react';
-import SkillCard from './SkillCard';
+import React from 'react';\nimport { portfolioData } from '../../data/portfolioData.js';\nimport SkillCard from './SkillCard';
 
-const skills = [
-  { name: "Laravel (PHP)", level: 90 },
-  { name: "Node.js & Express", level: 85 },
-  { name: "React.js", level: 80 },
-  { name: "MySQL", level: 90 },
-  { name: "REST APIs", level: 88 },
-  { name: "Git & GitHub", level: 95 },
-];
-
-const moreSkills = [
-  { name: "HTML5 & CSS3", level: 85 },
-  { name: "JavaScript (ES6+)", level: 85 },
-  { name: "Bootstrap", level: 80 },
-  { name: "Kotlin (Android)", level: 75 },
-  { name: "Firebase", level: 78 },
-];
-
-const systemSkills = [
-  { name: "System Debugging", level: 92 },
-  { name: "Computer Troubleshooting", level: 90 },
-  { name: "Windows Installation & Setup", level: 88 },
-  { name: "Basic Networking (LAN/IP)", level: 80 },
-  { name: "Software Installation", level: 90 },
-];
-
-const backendSkills = [
-  { name: "Database Optimization", level: 88 },
-  { name: "API Integration", level: 85 },
-  { name: "MVC Architecture", level: 82 },
-  { name: "Authentication Systems", level: 85 },
-];
-
-const languages = [
-  { name: "English (Fluent)", level: 100 },
-  { name: "Swahili (Fluent)", level: 100 },
-];
-
-const allSkills = [...skills, ...moreSkills, ...systemSkills, ...backendSkills, ...languages];
+const { skills } = portfolioData;
 
 const SkillsSection = () => {
   return (
@@ -50,11 +12,7 @@ const SkillsSection = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full mx-auto" />
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {allSkills.map((skill, index) => (
-            <SkillCard key={index} skill={skill} />
-          ))}
-        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">\n          {skills.map((skill, index) => (\n            <SkillCard key={index} skill={skill} />\n          ))}\n        </div>
       </div>
     </section>
   );
