@@ -1,6 +1,16 @@
-import React from 'react';\nimport { portfolioData } from '../../data/portfolioData.js';\nimport ToolCard from './ToolCard';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { portfolioData } from '../../data/portfolioData.js';
+import ToolCard from './ToolCard';
 
-const ToolsSection = () => {\n  const { tools } = portfolioData;\n\n  return (
+const ToolsSection = () => {
+  const { tools } = portfolioData;
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Duplicate for infinite loop
+  const duplicatedTools = [...tools, ...tools];
+
+  return (
     <section id="tools" className="py-20 bg-slate-900/50">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
@@ -10,7 +20,42 @@ const ToolsSection = () => {\n  const { tools } = portfolioData;\n\n  return (
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full mx-auto" />
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-8">\n          {tools.map((tool, index) => (\n            <ToolCard key={index} tool={tool} />\n          ))}\n        </div>
+        <motion.div 
+          className="overflow-hidden"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <motion.div 
+            className="flex gap-6"
+            animate={{ 
+              x: isPaused ? 0 : ['0%', '-50%'],
+              transition: {
+                duration: 25,
+                repeat: Infinity,
+                ease: 'linear'
+              }
+            }}
+            onHoverStart={() => setIsPaused(true)}
+            onHoverEnd={() => setIsPaused(false)}
+          >
+            {duplicatedTools.map((tool, index) => (
+              <div key={index} className="flex-shrink-0 w-80 md:w-96">
+                <ToolCard tool={tool} />
+              </div>
+            ))}
+          </motion.div>
+        </motion.div>
+        <div className="text-center mt-12">
+          <motion.p 
+            className="text-slate-400 text-lg"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Hover to pause • Cycles automatically
+          </motion.p>
+        </div>
       </div>
     </section>
   );
