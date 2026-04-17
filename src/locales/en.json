@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Me",
+    "services": "Services",
+    "skills": "Skills",
+    "tools": "Tools & Technologies",
+    "projects": "Projects",
+    "contact": "Get In Touch"
+  },
+  "hero": {
+    "title": "Full Stack Developer"
+  },
+  "footer": "All rights reserved.",
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message",
+    "success": "Message sent successfully!",
+    "error": "Failed to send message. Please try again."
+  },
+  "servicesList": {
+    "webDev": "Web Development",
+    "apiDev": "API Development",
+    "dbOpt": "Database Optimization"
+  },
+  "viewAll": "View All Projects",
+  "lang": {
+    "en": "EN",
+    "sw": "SW"
+  }
+}

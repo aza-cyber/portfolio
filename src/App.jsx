@@ -1,4 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { I18nextProvider, initReactI18next } from 'react-i18next';
+import i18next from './i18n.js';
 import Home from './pages/Home.jsx';
 import './index.css';
 
@@ -19,7 +21,9 @@ function App() {
 
   return (
     <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
-      <Home />
+      <I18nextProvider i18n={i18next}>
+        <Home />
+      </I18nextProvider>
     </ThemeContext.Provider>
   );
 }

@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "Nyumbani",
+    "about": "Kuhusu Mimi",
+    "services": "Huduma",
+    "skills": "Ustadi",
+    "tools": "Zana & Teknolojia",
+    "projects": "Miradi",
+    "contact": "Pata Kuwasiliana"
+  },
+  "hero": {
+    "title": "Mtaalamu wa Kupitisha Full Stack"
+  },
+  "footer": "Haki zote zimahifadhiwa.",
+  "contact": {
+    "name": "Jina",
+    "email": "Barua Pepe",
+    "message": "Ujumbe",
+    "send": "Tuma Ujumbe",
+    "success": "Ujumbe umetumwa kwa mafanikio!",
+    "error": "Imeshindwa kutuma ujumbe. Jaribu tena."
+  },
+  "servicesList": {
+    "webDev": "Maendeleo ya Wavuti",
+    "apiDev": "Maendeleo ya API",
+    "dbOpt": "Ubora wa Hifadhidata"
+  },
+  "viewAll": "Tazama Miradi Yote",
+  "lang": {
+    "en": "EN",
+    "sw": "SW"
+  }
+}

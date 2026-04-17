@@ -1,17 +1,35 @@
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .animate-spin-slow {
-    animation: spin 20s linear infinite;
-  }
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
+/* Pop effect for active slides */
+.swiper-slide-active {
+  transform: scale(1.05) !important;
+  z-index: 10 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+.swiper-slide {
+  transition: transform 0.3s ease !important;
+}
+
+.dark .swiper-slide-active {
+  box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Tools pop-active */
+.pop-active {
+  transform: scale(1.05);
+  z-index: 10;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.dark .pop-active {
+  box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.1);
 }

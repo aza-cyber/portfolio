@@ -1,71 +1,41 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
 import { portfolioData } from '../../data/portfolioData.js';
 import SkillCard from './SkillCard';
+import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 const SkillsSection = () => {
+  const { t } = useTranslation();
   const { skills } = portfolioData;
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Duplicate for infinite loop
-  const duplicatedSkills = [...skills, ...skills];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!isPaused) {
-        window.scrollTo({
-          top: document.getElementById('skills')?.offsetTop || 0,
-          behavior: 'smooth'
-        });
-      }
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isPaused]);
 
   return (
-    <section id="skills" className="py-20 bg-slate-900/50">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="skills" className="py-20 bg-white/50 dark:bg-black/20">
+      <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent mb-4">
-            Skills
-          </h2>
+<motion.h2 
+            initial={{ opacity: 0, y: -50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent mb-4"
+          >
+            {t('skills.title')}
+          </motion.h2>
           <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full mx-auto" />
         </div>
-        <motion.div 
-          className="overflow-hidden"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <motion.div 
-            className="flex gap-6"
-            animate={{ 
-              x: isPaused ? 0 : ['0%', '-50%'],
-              transition: {
-                duration: 30,
-                repeat: Infinity,
-                ease: 'linear'
-              }
-            }}
-            onHoverStart={() => setIsPaused(true)}
-            onHoverEnd={() => setIsPaused(false)}
-          >
-            {duplicatedSkills.map((skill, index) => (
-              <div key={index} className="flex-shrink-0 w-80 md:w-96">
-                <SkillCard skill={skill} />
-              </div>
-            ))}
-          </motion.div>
-        </motion.div>
-        <div className="text-center mt-12">
-          <motion.p 
-            className="text-slate-400 text-lg"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            Hover to pause • Cycles automatically
-          </motion.p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 lg:gap-8">
+          {skills.map((skill, index) => (
+            <motion.div
+              key={skill.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.05 }}
+              className="group"
+            >
+              <SkillCard skill={skill} />
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
@@ -73,3 +43,4 @@ const SkillsSection = () => {
 };
 
 export default SkillsSection;
+

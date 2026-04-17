@@ -44,6 +44,7 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: 1,
       title: "Service Connect System",
       description: "Full stack service management platform.",
       image: "/images/Back1.jpg",
@@ -51,6 +52,7 @@ export const portfolioData = {
       link: "https://github.com/aza-cyber/ServiceConnect"
     },
     {
+      id: 2,
       title: "Bingwa Tips Mobile App",
       description: "Tips and advisory platform.",
       image: "/images/back5.jpg",
@@ -58,6 +60,7 @@ export const portfolioData = {
       link: "https://github.com/aza-cyber/bingwa-tips-mobile-app"
     },
     {
+      id: 3,
       title: "Kumbuka SMS System",
       description: "SMS reminder and notification system.",
       image: "/images/Kumbuka.png",
@@ -65,6 +68,7 @@ export const portfolioData = {
       link: "https://kumbuka.mauzo.tz/"
     },
     {
+      id: 4,
       title: "Obizify System",
       description: "Business management platform.",
       image: "/images/obizify.png",
@@ -72,6 +76,7 @@ export const portfolioData = {
       link: "https://obizify.com/"
     },
     {
+      id: 5,
       title: "NICCONECT App",
       description: "App that help to connect Clients with short term service providers",
       image: "/images/back2.jpg",

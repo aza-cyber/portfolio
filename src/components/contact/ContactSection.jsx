@@ -1,48 +1,70 @@
 import React from 'react';
 import ContactForm from './ContactForm';
-import { portfolioData } from '../../data/portfolioData.js';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const ContactSection = () => {
-  const { contact } = portfolioData;
+  const { t } = useTranslation();
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: t('contact.email'),
+      value: 'azigard.chaula@piesoft.co.tz',
+      href: 'mailto:azigard.chaula@piesoft.co.tz'
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: '+255 741 735 909',
+      href: 'tel:+255741735909'
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: 'Tanzania',
+    },
+  ];
 
   return (
-    <section id="contact" className="py-20 bg-slate-900/50">
+    <section id="contact" className="py-20 bg-white/50 dark:bg-black/20">
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent mb-4">
-            Get In Touch
-          </h2>
+<motion.h2 
+            initial={{ opacity: 0, y: -50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent mb-4"
+          >
+Get In Touch
+          </motion.h2>
           <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full mx-auto" />
         </div>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-white">
-            <h3 className="text-2xl font-bold mb-6">Let's talk about your project</h3>
-            <p className="text-slate-300 mb-8 leading-relaxed">
-              Ready to bring your ideas to life? I'd love to hear about your project and discuss how I can help.
-            </p>
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 bg-slate-800/50 rounded-xl">
-                <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center">
-                  📧
-                </div>
+        <motion.div 
+          className="grid lg:grid-cols-2 gap-12 items-start"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div className="space-y-4">
+            {contactInfo.map((info, index) => (
+              <motion.a
+                key={index}
+                href={info.href}
+                className="flex items-center gap-4 p-4 bg-black/5 dark:bg-white/5 rounded-xl hover:bg-black/10 dark:hover:bg-white/10 transition-all group"
+                whileHover={{ scale: 1.02 }}
+              >
+                <info.icon className="w-12 h-12 bg-emerald-500 text-white rounded-xl p-3 flex-shrink-0" />
                 <div>
-                  <p className="font-semibold">Email</p>
-                  <a href={`mailto:${contact.email}`} className="text-slate-300 hover:text-white">{contact.email}</a>
+                  <h4 className="font-bold text-lg text-black dark:text-white">{info.label}</h4>
+                  <p className="text-gray-600 dark:text-slate-300">{info.value}</p>
                 </div>
-              </div>
-              <div className="flex items-center gap-4 p-4 bg-slate-800/50 rounded-xl">
-                <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center">
-                  📱
-                </div>
-                <div>
-                  <p className="font-semibold">Phone</p>
-                  <p className="text-slate-300">{contact.phone}</p>
-                </div>
-              </div>
-            </div>
+              </motion.a>
+            ))}
           </div>
           <ContactForm />
-        </div>
+        </motion.div>
       </div>
     </section>
   );
